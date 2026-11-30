@@ -5,24 +5,24 @@ import * as React from "react"
 /**
  * Molten Ink Template
  *
- * A one-page studio site in hot yellow and black, built around liquid.
+ * A one-page studio site in pastel pink and black, built around liquid.
  *
  * - A navy loader: one dot splits into an X mark, then a field of dots grows out
- *   of the centre, its middle melts into wavy stripes and floods the screen yellow.
+ *   of the centre, its middle melts into wavy stripes and floods the screen pink.
  * - The hero: a huge wordmark with a script word writing itself after it. Black
  *   ink follows the pointer as a liquid trail, and wherever it crosses the
  *   letters they turn to iridescent chrome. A gadget floats in the middle.
  * - A showreel panel that grows to full bleed as you scroll.
- * - A manifesto under a curved yellow edge, line by line.
+ * - A manifesto under a curved pink edge, line by line.
  * - A work grid of gadgets where a roaming liquid blob uncovers coloured tiles.
- * - A black footer where yellow ink follows the pointer across the sign-off.
+ * - A black footer where pink ink follows the pointer across the sign-off.
  *
  * Everything liquid is one small WebGL renderer (metaballs) in three modes; the
  * loader is its own shader. React is the only dependency.
  */
 
 const SITE = "https://kedhar-components.pages.dev/molten-ink-template/"
-const FONT_HREF = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Caveat:wght@700&display=swap"
+const FONT_HREF = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Bricolage+Grotesque:opsz,wght@96,800&display=swap"
 
 export type MoltenWork = {
   image: string
@@ -82,7 +82,7 @@ export type MoltenInkTemplateProps = {
   className?: string
 }
 
-const TILES = ["#ff4b3a", "#9ff27a", "#ff6a1a", "#c9a7ff", "#4aa3ff", "#ffc2a1", "#ff8fd0", "#3fe0c5", "#ffb000", "#8ad1ff", "#ff4b3a", "#9ff27a"]
+const TILES = ["#ff4b3a", "#9ff27a", "#ff6a1a", "#c9a7ff", "#4aa3ff", "#ffc2a1", "#ff8fd0", "#3fe0c5", "#ffd1dc", "#8ad1ff", "#ff4b3a", "#9ff27a"]
 const KINDS = ["Interface", "Motion", "Components", "Brand", "Prototype", "Interface", "Motion", "Components", "Brand", "Prototype", "Interface", "Motion"]
 
 const DEFAULT_WORKS: MoltenWork[] = Array.from({ length: 12 }, (_, i) => ({
@@ -191,7 +191,7 @@ const INK_FRAG = [
 ].join("\n")
 
 // Loader: an X mark of five dots, then a 45-degree dot field that grows out of
-// the centre, melts into stripes and floods yellow. The background is navy.
+// the centre, melts into stripes and floods pink. The background is navy.
 const LOADER_FRAG = [
   "precision highp float;",
   "uniform vec2 uRes;uniform float uDpr;uniform float uT;",
@@ -227,7 +227,7 @@ const LOADER_FRAG = [
   " vec2 q=(vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr)-(uRes/uDpr)*vec2(.5,.5);",
   " float maxD=length(uRes/uDpr)*.5;",
   " vec3 navy=mix(vec3(.02,.05,.15),vec3(.09,.2,.48),cl(.5-q.y/(uRes.y/uDpr)+.2));",
-  " vec3 yel=vec3(.97,.84,0.);",
+  " vec3 yel=vec3(1.,.82,.863);",
   " float t=uT;vec3 col=navy;",
   // the mark
   " float md=markSdf(q,t);float mA=(1.-smoothstep(-.8,.8,md))*(1.-sp(t,1.05,1.35));",
@@ -310,7 +310,9 @@ function paintText(ctx: CanvasRenderingContext2D, el: HTMLElement, origin: DOMRe
   ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily
   const ls = parseFloat(cs.letterSpacing)
   const c = ctx as CanvasRenderingContext2D & { letterSpacing?: string }
-  if ("letterSpacing" in c) c.letterSpacing = (isNaN(ls) ? 0 : ls) + "px"
+  const spacing = isNaN(ls) ? 0 : ls
+  const native = "letterSpacing" in c
+  if (native) c.letterSpacing = spacing + "px"
   const m = ctx.measureText("Hg")
   const ascent = m.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.8
   const descent = m.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.2
@@ -318,14 +320,21 @@ function paintText(ctx: CanvasRenderingContext2D, el: HTMLElement, origin: DOMRe
   const pad = (r.height - lh) / 2
   const raw = el.textContent || ""
   const txt = cs.textTransform === "uppercase" ? raw.toUpperCase() : cs.textTransform === "lowercase" ? raw.toLowerCase() : raw
-  ctx.fillText(txt, r.left - origin.left, r.top - origin.top + pad + ascent)
+  // the text starts inside the element's padding, not at its border box
+  const x = r.left - origin.left + (parseFloat(cs.paddingLeft) || 0)
+  const y = r.top - origin.top + pad + ascent
+  if (native || !spacing) ctx.fillText(txt, x, y)
+  else {
+    // no canvas letterSpacing (Safari): place each glyph, keeping the kerning
+    for (let i = 0; i < txt.length; i++) ctx.fillText(txt[i], x + ctx.measureText(txt.slice(0, i + 1)).width - ctx.measureText(txt[i]).width + i * spacing, y)
+  }
   ctx.restore()
 }
 
 // ---------------------------------------------------------------------------
 
 const CSS =
-  ".mit-root{position:relative;width:100%;background:#f6d400;color:#0d0d0d;font-family:'Inter Tight',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}" +
+  ".mit-root{position:relative;width:100%;background:#ffd1dc;color:#0d0d0d;font-family:'Inter Tight',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}" +
   ".mit-root *{box-sizing:border-box}" +
   ".mit-root img{max-width:none}" +
   ".mit-hero{position:relative;overflow:hidden;isolation:isolate}" +
@@ -337,12 +346,12 @@ const CSS =
   ".mit-orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:24px;color:#0d0d0d}" +
   ".mit-pills{display:flex;gap:6px}" +
   ".mit-pill{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0d0d0d;text-decoration:none;border:1.5px solid #0d0d0d;border-radius:999px;padding:6px 12px;transition:background .25s,color .25s}" +
-  ".mit-pill:hover{background:#0d0d0d;color:#f6d400}" +
+  ".mit-pill:hover{background:#0d0d0d;color:#ffd1dc}" +
   ".mit-pill:focus-visible{outline:2px solid #0d0d0d;outline-offset:3px}" +
   ".mit-head{position:absolute;z-index:1;left:clamp(16px,2.4vw,34px);right:clamp(16px,2.4vw,34px);top:18%;display:flex;flex-direction:column;align-items:flex-start}" +
   ".mit-mark{margin:0;display:flex;align-items:baseline;gap:.08em;line-height:.86;white-space:nowrap}" +
-  ".mit-name{font-weight:800;font-size:clamp(64px,15vw,250px);letter-spacing:-.065em}" +
-  ".mit-script{font-family:Caveat,'Segoe Script','Brush Script MT',cursive;font-weight:700;font-size:clamp(70px,15.5vw,260px);letter-spacing:-.02em;line-height:.7;padding:0 .14em;margin:0 -.14em;-webkit-mask-image:linear-gradient(90deg,#000 var(--w,0%),transparent calc(var(--w,0%) + 6%));mask-image:linear-gradient(90deg,#000 var(--w,0%),transparent calc(var(--w,0%) + 6%))}" +
+  ".mit-name{font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:clamp(64px,15vw,250px);letter-spacing:-.035em}" +
+  ".mit-script{font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:clamp(64px,15vw,250px);letter-spacing:-.035em;line-height:.86;padding:.35em .14em;margin:-.35em -.14em -.35em .04em;-webkit-mask-image:linear-gradient(90deg,#000 var(--w,0%),transparent calc(var(--w,0%) + 6%));mask-image:linear-gradient(90deg,#000 var(--w,0%),transparent calc(var(--w,0%) + 6%))}" +
   ".mit-tag{margin:calc(clamp(64px,15vw,250px) * .26 + 8px) 0 0;font-size:10px;font-weight:600;letter-spacing:.16em;line-height:1.4;text-transform:uppercase;opacity:.7}" +
   ".mit-inkc{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}" +
   ".mit-gadget{position:absolute;z-index:3;left:50%;top:56%;width:clamp(150px,19vw,300px);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}" +
@@ -356,7 +365,7 @@ const CSS =
   ".mit-reel-cap small{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.8}" +
   ".mit-about{position:relative;z-index:2;margin-top:-14svh;padding:calc(14svh + clamp(40px,7vw,110px)) clamp(16px,2.4vw,34px) clamp(40px,6vw,90px)}" +
   ".mit-about-edge{position:absolute;left:0;top:0;width:100%;height:14svh;display:block}" +
-  ".mit-about-body{position:relative;background:#f6d400}" +
+  ".mit-about-body{position:relative;background:#ffd1dc}" +
   ".mit-kicker{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin:0 0 16px}" +
   ".mit-manifesto{margin:0;font-weight:500;font-size:clamp(26px,4.4vw,72px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase}" +
   ".mit-manifesto span{display:block;overflow:hidden;padding-bottom:.04em}" +
@@ -372,7 +381,7 @@ const CSS =
   ".mit-card a:focus-visible{outline:2px solid #0d0d0d;outline-offset:-6px}" +
   ".mit-meta{position:absolute;left:8%;right:8%;bottom:7%;display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.06em}" +
   ".mit-meta span:last-child{opacity:.55}" +
-  ".mit-foot{position:relative;background:#0d0d0d;color:#f6d400;isolation:isolate;overflow:hidden;min-height:clamp(340px,58svh,620px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,40px) clamp(16px,2.4vw,34px)}" +
+  ".mit-foot{position:relative;background:#0d0d0d;color:#ffd1dc;isolation:isolate;overflow:hidden;min-height:clamp(340px,58svh,620px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,40px) clamp(16px,2.4vw,34px)}" +
   ".mit-foot-c{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}" +
   ".mit-sign{position:relative;margin:0 0 calc(clamp(64px,9.4vw,170px) * 1.06 - clamp(48px,11vw,190px) * .42 + 18px);display:flex;justify-content:center}" +
   ".mit-sign b{font-weight:800;font-size:clamp(48px,11vw,190px);letter-spacing:-.045em;line-height:.85;white-space:nowrap;text-transform:uppercase}" +
@@ -381,13 +390,13 @@ const CSS =
   ".mit-foot-row{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px 24px;font-size:11px;font-weight:600;letter-spacing:.12em;line-height:1.4;text-transform:uppercase}" +
   ".mit-foot-row > :first-child{justify-self:start}" +
   ".mit-foot-row > :last-child{justify-self:end}" +
-  ".mit-foot-row a{color:#f6d400;text-decoration:none;border-bottom:1px solid rgba(246,212,0,.4)}" +
-  ".mit-foot-row a:hover{border-color:#f6d400}" +
+  ".mit-foot-row a{color:#ffd1dc;text-decoration:none;border-bottom:1px solid rgba(255,209,220,.4)}" +
+  ".mit-foot-row a:hover{border-color:#ffd1dc}" +
   ".mit-foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}" +
-  ".mit-foot-row a:focus-visible{outline:2px solid #f6d400;outline-offset:3px}" +
+  ".mit-foot-row a:focus-visible{outline:2px solid #ffd1dc;outline-offset:3px}" +
   "@media (max-width:900px){.mit-foot-row{grid-template-columns:1fr}.mit-foot-row > :last-child{justify-self:start}}" +
   "@media (max-width:720px){.mit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mit-pills{display:none}.mit-manifesto span:first-child i{padding-left:0}}" +
-  "@media (max-width:720px) and (orientation:portrait){.mit-head{top:13%}.mit-name{font-size:24vw}.mit-script{font-size:25vw}.mit-mark{flex-wrap:wrap;row-gap:0}.mit-name{line-height:1.22}.mit-script{line-height:1.28}.mit-tag{margin-top:calc(24vw * .12 + 8px)}.mit-gadget{top:69%}}" +
+  "@media (max-width:720px) and (orientation:portrait){.mit-head{top:13%}.mit-name{font-size:24vw}.mit-script{font-size:24vw}.mit-mark{flex-wrap:wrap;row-gap:0}.mit-name{line-height:1.22}.mit-script{line-height:1;margin-left:-.14em}.mit-tag{margin-top:calc(24vw * .12 + 8px)}.mit-gadget{top:69%}}" +
   "@media (prefers-reduced-motion:reduce){.mit-card img{transition:none}}"
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -530,7 +539,7 @@ export function MoltenInkTemplate({
       if (!x) return
       const o = sec.getBoundingClientRect()
       x.scale(dpr, dpr)
-      x.fillStyle = "#f6d400"
+      x.fillStyle = "#ffd1dc"
       x.fillRect(0, 0, c.width, c.height)
       const cards = Array.from(sec.querySelectorAll("[data-card]")) as HTMLElement[]
       cards.forEach((el, i) => {
@@ -601,6 +610,11 @@ export function MoltenInkTemplate({
     layout()
     const fonts = (document as Document & { fonts?: FontFaceSet }).fonts
     if (fonts && fonts.ready) fonts.ready.then(() => alive && layout())
+    // the web fonts can arrive after 'ready' resolved: repaint the masks then too
+    const onFonts = () => {
+      if (alive) layout()
+    }
+    fonts?.addEventListener("loadingdone", onFonts)
     const ro = new ResizeObserver(() => layout())
     ro.observe(root)
 
@@ -768,7 +782,7 @@ export function MoltenInkTemplate({
         if (im) im.style.transform = "translate(-50%,-50%) scale(" + (1.14 - k * 0.1 + (still ? 0 : Math.sin(tn * 0.5) * 0.02)).toFixed(4) + ")"
       }
 
-      // manifesto: the yellow edge bulges with the scroll, lines rise in
+      // manifesto: the pink edge bulges with the scroll, lines rise in
       const about = aboutRef.current
       if (about) {
         const r = about.getBoundingClientRect()
@@ -817,7 +831,7 @@ export function MoltenInkTemplate({
         draw(worksGl, worksBox, blobs, 1, [0, 0, 0], tn)
       }
 
-      // footer: yellow ink under the pointer, plus a drip that runs in when it arrives
+      // footer: pink ink under the pointer, plus a drip that runs in when it arrives
       const foot = footRef.current
       if (footGl && foot && inView(foot)) {
         const r = foot.getBoundingClientRect()
@@ -868,7 +882,7 @@ export function MoltenInkTemplate({
           }
           if (footTrail.length - i <= room) blobs.push({ x: b.x, y: b.y + (1 - k) * 22, r: b.r * Math.sqrt(k) })
         }
-        draw(footGl, footBox, blobs.slice(0, 64), 0, [0.965, 0.83, 0], tn)
+        draw(footGl, footBox, blobs.slice(0, 64), 0, [1, 0.82, 0.863], tn)
       }
     }
     raf = requestAnimationFrame(frame)
@@ -877,6 +891,7 @@ export function MoltenInkTemplate({
       alive = false
       cancelAnimationFrame(raf)
       ro.disconnect()
+      fonts?.removeEventListener("loadingdone", onFonts)
       window.removeEventListener("pointermove", onMove)
       // the contexts are left alive on purpose: a remount (React runs effects
       // twice in development) gets the same canvas back and must reuse them
@@ -955,7 +970,7 @@ export function MoltenInkTemplate({
 
       <section ref={aboutRef} id="mit-about" className="mit-about" aria-label="About">
         <svg className="mit-about-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path ref={edgeRef} d="M0,100 C25,15 75,15 100,100 L100,101 L0,101 Z" fill="#f6d400" />
+          <path ref={edgeRef} d="M0,100 C25,15 75,15 100,100 L100,101 L0,101 Z" fill="#ffd1dc" />
         </svg>
         <div className="mit-about-body">
           <p className="mit-kicker">{kicker}</p>

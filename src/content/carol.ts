@@ -33,16 +33,16 @@ export const works: MoltenWork[] = [
   { title: "Travel App", kind: "Mobile", year: "2024", tile: "#ffc2a1", image: placeholderWork(6) },
   { title: "Banking", kind: "UX Strategy", year: "2024", tile: "#ff8fd0", image: placeholderWork(7) },
   { title: "Onboarding", kind: "Prototype", year: "2024", tile: "#3fe0c5", image: placeholderWork(8) },
-  { title: "Edtech", kind: "Product Design", year: "2023", tile: "#ffb000", image: placeholderWork(9) },
+  { title: "Edtech", kind: "Product Design", year: "2023", tile: "#ffd1dc", image: placeholderWork(9) },
   { title: "Smart Home", kind: "Interaction", year: "2023", tile: "#8ad1ff", image: placeholderWork(10) },
   { title: "Rebrand", kind: "Brand & UI", year: "2022", tile: "#ff4b3a", image: placeholderWork(11) },
   { title: "Wearable", kind: "Mobile", year: "2022", tile: "#9ff27a", image: placeholderWork(12) },
 ]
 
 export const carol: MoltenInkTemplateProps = {
-  // Wordmark: a bold first name with the surname written in script after it.
+  // Wordmark: a bold first name with the surname after it.
   name: "Carol",
-  script: "agurcia",
+  script: "Agurcia",
   fullName: "Carol Agurcia",
   tagline: "Senior UI/UX Designer · Product, systems & research",
 

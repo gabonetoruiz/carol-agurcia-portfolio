@@ -355,7 +355,7 @@ const CSS =
   ".mit-tag{margin:calc(clamp(64px,15vw,250px) * .26 + 8px) 0 0;font-size:10px;font-weight:600;letter-spacing:.16em;line-height:1.4;text-transform:uppercase;opacity:.7}" +
   ".mit-inkc{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}" +
   ".mit-gadget{position:absolute;z-index:3;left:50%;top:56%;width:clamp(150px,19vw,300px);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}" +
-  ".mit-cue{position:absolute;z-index:3;left:50%;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}" +
+  ".mit-cue{position:absolute;z-index:2;left:50%;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}" +
   ".mit-reel{position:relative;height:200svh}" +
   ".mit-reel-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}" +
   ".mit-reel-card{position:relative;width:100%;height:100%;overflow:hidden;background:#0a2bd8;will-change:clip-path}" +

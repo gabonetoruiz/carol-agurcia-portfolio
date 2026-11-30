@@ -6,13 +6,17 @@ import type { MoltenInkTemplateProps, MoltenWork } from "@/components/ui/molten-
  * Everything the page shows comes from this file. Entries marked TODO are
  * placeholders to replace with Carol's real projects, links and images.
  *
- * Images: put files in /public/images and reference them as "/images/<file>".
+ * Images: put files in /public/images and reference them as asset("images/<file>")
+ * (a bare "/images/<file>" breaks on GitHub Pages, which serves from a sub-path).
  * - Work cards: transparent PNG/WebP cut-outs, square, about 640×640
  *   (device mockups, product renders or key UI pieces read best).
  * - Hero cut-out: transparent, about 558×880 (portrait).
  * - Footer cut-out: transparent, about 433×848 (portrait).
  * - Showreel: a wide cover image, about 1536×1024.
  */
+
+/** URL for a file in /public, correct both locally and on GitHub Pages: asset("images/fintech.webp"). */
+export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, "")
 
 // Template placeholder images (hosted by the template author). TODO: replace with Carol's.
 const PLACEHOLDER = "https://kedhar-components.pages.dev/molten-ink-template/"

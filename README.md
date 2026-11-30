@@ -11,13 +11,16 @@ npm run build      # production build in dist/
 npm run typecheck
 ```
 
+Live site: https://gabonetoruiz.github.io/carol-agurcia-portfolio/ (deploys automatically from `main`).
+
 ## Where things live
 
 | File | What it is |
 |---|---|
 | `src/content/carol.ts` | **All page content**: name, tagline, manifesto, projects, links, images. Edit this. |
 | `src/components/ui/molten-ink-template.tsx` | The template component (loader, hero ink, showreel, manifesto, work grid, footer). |
-| `public/images/` | Carol's images. Reference them as `/images/<file>`. |
+| `public/images/` | Carol's images. Reference them as `asset("images/<file>")` so they work on GitHub Pages. |
+| `.github/workflows/deploy.yml` | Builds and deploys to GitHub Pages on every push to `main`. |
 | `index.html` | Page title, description, social preview tags. |
 
 ## Still to replace (marked `TODO` in `src/content/carol.ts`)

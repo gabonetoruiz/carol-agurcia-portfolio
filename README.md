@@ -11,7 +11,7 @@ npm run build      # production build in dist/
 npm run typecheck
 ```
 
-Live site: https://gabonetoruiz.github.io/carol-agurcia-portfolio/ (deploys automatically from `main`).
+Live site: https://carolagurcia.com/ (deploys automatically from `main`).
 
 ## Where things live
 

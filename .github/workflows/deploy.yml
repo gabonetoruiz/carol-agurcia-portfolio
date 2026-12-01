@@ -25,9 +25,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      # The site is served from /<repo-name>/, so build with that base path
-      - run: npm run build -- --base=/${{ github.event.repository.name }}/
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
+      # Pages reports where the site is served: "" on the custom domain,
+      # "/<repo-name>" on github.io
+      - run: npm run build -- --base=${{ steps.pages.outputs.base_path }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

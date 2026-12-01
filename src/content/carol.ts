@@ -20,24 +20,30 @@ export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/
 
 // Template placeholder images (hosted by the template author). TODO: replace with Carol's.
 const PLACEHOLDER = "https://kedhar-components.pages.dev/molten-ink-template/"
-const placeholderWork = (n: number) => PLACEHOLDER + "gadget-" + String(n).padStart(2, "0") + ".webp"
+const cover = (slug: string) => asset("images/projects/" + slug + "/cover.webp")
 
-// TODO: replace with Carol's real case studies (title, discipline, year, colour, link).
+// Projects from Carol's previous site. TODO: the years are filler; confirm them.
 // The title is also painted large on the coloured tile the blob uncovers, so short titles read best.
-export const works: MoltenWork[] = [
-  { title: "Fintech App", kind: "Product Design", year: "2026", tile: "#ff4b3a", image: placeholderWork(1) },
-  { title: "Health Portal", kind: "UX Research", year: "2026", tile: "#9ff27a", image: placeholderWork(2) },
-  { title: "Design System", kind: "Systems", year: "2025", tile: "#ff6a1a", image: placeholderWork(3) },
-  { title: "E-commerce", kind: "UI Design", year: "2025", tile: "#c9a7ff", image: placeholderWork(4) },
-  { title: "Analytics", kind: "Product Design", year: "2025", tile: "#4aa3ff", image: placeholderWork(5) },
-  { title: "Travel App", kind: "Mobile", year: "2024", tile: "#ffc2a1", image: placeholderWork(6) },
-  { title: "Banking", kind: "UX Strategy", year: "2024", tile: "#ff8fd0", image: placeholderWork(7) },
-  { title: "Onboarding", kind: "Prototype", year: "2024", tile: "#3fe0c5", image: placeholderWork(8) },
-  { title: "Edtech", kind: "Product Design", year: "2023", tile: "#ffd1dc", image: placeholderWork(9) },
-  { title: "Smart Home", kind: "Interaction", year: "2023", tile: "#8ad1ff", image: placeholderWork(10) },
-  { title: "Rebrand", kind: "Brand & UI", year: "2022", tile: "#ff4b3a", image: placeholderWork(11) },
-  { title: "Wearable", kind: "Mobile", year: "2022", tile: "#9ff27a", image: placeholderWork(12) },
+const projects: MoltenWork[] = [
+  { title: "Artistory", kind: "Mobile App", year: "2025", tile: "#4aa3ff", image: cover("artistory") },
+  { title: "Nebula", kind: "SaaS Dashboard", year: "2025", tile: "#ff6a1a", image: cover("nebula") },
+  { title: "Wimbo", kind: "Music Game", year: "2024", tile: "#3fe0c5", image: cover("wimbo") },
+  { title: "CHAO", kind: "Mobile App", year: "2024", tile: "#9ff27a", image: cover("chao") },
+  { title: "Ignition", kind: "Web App", year: "2023", tile: "#c9a7ff", image: cover("ignition") },
+  { title: "PAID Network", kind: "Landing Page", year: "2023", tile: "#8ad1ff", image: cover("paid-network") },
+  { title: "PAID India", kind: "Landing Page", year: "2022", tile: "#ffc2a1", image: cover("paid-india") },
+  { title: "Apollo X", kind: "Landing Page", year: "2022", tile: "#ff4b3a", image: cover("apollo-x") },
+  { title: "ELIM5", kind: "E-commerce", year: "2021", tile: "#ff8fd0", image: cover("elim5") },
+  { title: "Paybit Club", kind: "Website", year: "2021", tile: "#9ff27a", image: cover("paybit-club") },
+  { title: "BitGame Pro", kind: "Website", year: "2020", tile: "#c9a7ff", image: cover("bitgame-pro") },
+  { title: "Paybit Rewards", kind: "Web Design", year: "2020", tile: "#8ad1ff", image: cover("paybit-rewards") },
 ]
+
+/** "Health Portal" -> "health-portal": the address of each case study page. */
+export const slugOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+
+// every card opens its internal case study page
+export const works: MoltenWork[] = projects.map((w) => ({ ...w, href: "#/work/" + slugOf(w.title) }))
 
 export const carol: MoltenInkTemplateProps = {
   // Wordmark: a bold first name with the surname after it.
@@ -52,7 +58,7 @@ export const carol: MoltenInkTemplateProps = {
     { label: "Contact", href: "#mit-contact" },
   ],
 
-  reelLabel: "Selected work 2022 — 2026",
+  reelLabel: "Selected work 2020 — 2025",
   reelTitle: "Design that ships.",
   reelImage: PLACEHOLDER + "reel.webp", // TODO: Carol's showreel or hero shot
   heroImage: asset("images/hero.webp"),
@@ -60,7 +66,7 @@ export const carol: MoltenInkTemplateProps = {
 
   kicker: "About Carol",
   manifesto: [
-    "Carol designs",
+    "I design",
     "products people enjoy using:",
     "clear interfaces, solid systems",
     "and research that ships.",

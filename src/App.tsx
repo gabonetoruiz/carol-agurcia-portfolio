@@ -1,6 +1,50 @@
+import * as React from "react"
+import { CaseStudyPage } from "@/components/case-study"
 import { MoltenInkTemplate } from "@/components/ui/molten-ink-template"
-import { carol } from "@/content/carol"
+import { carol, slugOf, works } from "@/content/carol"
+
+/** Hash routes work on GitHub Pages without server rules: "#/work/<slug>". */
+const projectIn = (hash: string) => {
+  const slug = /^#\/work\/([^/?]+)/.exec(hash)?.[1]
+  return slug ? works.findIndex((w) => slugOf(w.title) === slug) : -1
+}
 
 export default function App() {
-  return <MoltenInkTemplate {...carol} />
+  const [hash, setHash] = React.useState(window.location.hash)
+  const index = projectIn(hash)
+  const home = index < 0
+  const homeScroll = React.useRef(0)
+  const wasHome = React.useRef(home)
+  // the loader only plays on the first view of the home page
+  const navigated = React.useRef(false)
+
+  React.useEffect(() => {
+    window.history.scrollRestoration = "manual"
+    const onHash = () => {
+      const next = window.location.hash
+      // remember where the visitor was on the home page before leaving it
+      if (wasHome.current && projectIn(next) >= 0) homeScroll.current = window.scrollY
+      setHash(next)
+    }
+    window.addEventListener("hashchange", onHash)
+    return () => window.removeEventListener("hashchange", onHash)
+  }, [])
+
+  React.useLayoutEffect(() => {
+    const changedPage = wasHome.current !== home
+    wasHome.current = home
+    if (!home) {
+      navigated.current = true
+      window.scrollTo({ top: 0, behavior: "instant" })
+    } else if (changedPage) {
+      const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null
+      if (target) target.scrollIntoView({ behavior: "instant" })
+      else window.scrollTo({ top: homeScroll.current, behavior: "instant" })
+    }
+    document.title = home ? "Carol Agurcia · Senior UI/UX Designer" : works[index].title + " · Carol Agurcia"
+    // only a change of page moves the scroll; anchors inside a page are native
+  }, [home, index])
+
+  if (home) return <MoltenInkTemplate {...carol} skipLoader={navigated.current} />
+  return <CaseStudyPage key={index} index={index} />
 }

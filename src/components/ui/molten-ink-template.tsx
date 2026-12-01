@@ -147,7 +147,7 @@ function swooshAt(u: number) {
 }
 
 /** Trail radius multiplier after `age` seconds: ink thins, then dries. */
-function inkLife(age: number, hold: number) {
+export function inkLife(age: number, hold: number) {
   if (age < hold) return 1
   // keep full width, then shrink fast: neighbours are close in age, so the stroke
   // retracts from its start with a short tapered tip instead of beading along its length
@@ -161,7 +161,7 @@ function inkLife(age: number, hold: number) {
 
 const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"
 
-const INK_FRAG = [
+export const INK_FRAG = [
   "precision highp float;",
   "uniform vec2 uRes;uniform float uDpr;uniform vec3 uPts[64];uniform int uCount;uniform float uTime;",
   "uniform vec3 uInk;uniform int uMode;uniform sampler2D uTex;uniform float uHasTex;",
@@ -246,7 +246,7 @@ const LOADER_FRAG = [
 
 type Gl = { gl: WebGLRenderingContext; prog: WebGLProgram; u: (n: string) => WebGLUniformLocation | null; tex: WebGLTexture | null }
 
-function makeGl(canvas: HTMLCanvasElement, frag: string): Gl | null {
+export function makeGl(canvas: HTMLCanvasElement, frag: string): Gl | null {
   // a lost or blocked context paints the canvas white, so a canvas without working GL hides itself
   const off = () => {
     canvas.style.display = "none"
@@ -285,7 +285,7 @@ function makeGl(canvas: HTMLCanvasElement, frag: string): Gl | null {
   return { gl, prog, u, tex: null }
 }
 
-function uploadTex(g: Gl, src: HTMLCanvasElement) {
+export function uploadTex(g: Gl, src: HTMLCanvasElement) {
   const { gl } = g
   if (!g.tex) g.tex = gl.createTexture()
   gl.bindTexture(gl.TEXTURE_2D, g.tex)
@@ -300,7 +300,7 @@ function uploadTex(g: Gl, src: HTMLCanvasElement) {
 type Blob = { x: number; y: number; r: number; born: number; hold: number }
 
 /** Draw an element's text into a mask canvas at its on-screen place, in white. */
-function paintText(ctx: CanvasRenderingContext2D, el: HTMLElement, origin: DOMRect, dpr: number) {
+export function paintText(ctx: CanvasRenderingContext2D, el: HTMLElement, origin: DOMRect, dpr: number) {
   const cs = getComputedStyle(el)
   const r = el.getBoundingClientRect()
   ctx.save()
@@ -401,7 +401,7 @@ const CSS =
 
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-function useFonts() {
+export function useFonts() {
   React.useEffect(() => {
     if (document.querySelector('link[data-mit-font="1"]')) return
     const l = document.createElement("link")

@@ -344,8 +344,8 @@ const CSS =
   ".mit-loader canvas{position:absolute;inset:0;width:100%;height:100%;display:block}" +
   ".mit-nav{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,2vw,26px) clamp(16px,2.4vw,34px);pointer-events:none}" +
   ".mit-nav a{pointer-events:auto}" +
-  ".mit-x{width:22px;height:22px;display:block;color:#fff}" +
-  ".mit-orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:24px;color:#fff}" +
+  ".mit-logo{display:block;color:#fff;line-height:0}" +
+  ".mit-logo svg{height:34px;width:auto;display:block}" +
   ".mit-pills{display:flex;gap:6px}" +
   ".mit-pill{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none;border:1.5px solid #fff;border-radius:999px;padding:6px 12px;transition:background .25s,color .25s}" +
   ".mit-pill:hover{background:#ffd1dc;border-color:#ffd1dc;color:#0d0d0d}" +
@@ -921,22 +921,11 @@ export function MoltenInkTemplate({
           <canvas ref={loaderCanvasRef} />
         </div>
         <nav className="mit-nav" aria-label="Primary">
-          <svg className="mit-x" viewBox="0 0 24 24" aria-hidden="true">
-            <g fill="currentColor">
-              <circle cx="12" cy="12" r="3.2" />
-              <circle cx="5" cy="5" r="3" />
-              <circle cx="19" cy="5" r="3" />
-              <circle cx="5" cy="19" r="3" />
-              <circle cx="19" cy="19" r="3" />
-            </g>
-          </svg>
-          <svg className="mit-orb" viewBox="0 0 46 24" aria-hidden="true">
-            <g fill="none" stroke="currentColor" strokeWidth="1.4">
-              <ellipse cx="23" cy="12" rx="21" ry="10" />
-              <ellipse cx="23" cy="12" rx="21" ry="5" />
-              <line x1="2" y1="12" x2="44" y2="12" />
-            </g>
-          </svg>
+          <a className="mit-logo" href="#" aria-label="Carol Agurcia, home">
+            <svg viewBox="0 0 342.29 407.87" aria-hidden="true">
+              <path fill="currentColor" d="M145.9,183.31l-43.18,94.58c10.55,14.49,23.24,26.41,38.8,34.68,16.87,8.69,34.9,12.06,54.05,8.23l5.73,14.16C109,343.48,19.06,298.43,2.97,202.15-9.31,128.72,16.31,58.86,83.87,23.23,158.84-14.5,240.54-4.51,310.98,40.51l.71,91.4-25.06-.02c-4.79-25.22-14.27-47.94-28.81-68.47-20.52-26.94-48.85-46.03-83.55-43.33-39.56,3.08-69.67,33.95-86.06,68.83-14.17,30.76-19.49,63.94-17.03,97.95,2.16,26.82,9.13,52.04,21.63,75.1l85.57-177.28,89.86,177.03c10.21-18.35,16.09-37.17,19.56-57.61l23.82-.1.07,78.74c-7.23,7.79-14.24,14.58-22.23,20.72l52.83,104.27-82.02.13L145.9,183.31ZM14.86,407.85l109.27-.21-54.77-97.01L14.86,407.85Z" />
+            </svg>
+          </a>
           <div className="mit-pills">
             {nav.map((l) => (
               <a key={l.href} className="mit-pill" href={l.href}>

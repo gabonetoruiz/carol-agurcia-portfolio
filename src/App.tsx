@@ -1,7 +1,8 @@
 import * as React from "react"
 import { CaseStudyPage } from "@/components/case-study"
 import { MoltenInkTemplate } from "@/components/ui/molten-ink-template"
-import { carol, slugOf, works } from "@/content/carol"
+import { Phone3D } from "@/components/phone-3d"
+import { asset, carol, slugOf, works } from "@/content/carol"
 
 /** Hash routes work on GitHub Pages without server rules: "#/work/<slug>". */
 const projectIn = (hash: string) => {
@@ -45,6 +46,13 @@ export default function App() {
     // only a change of page moves the scroll; anchors inside a page are native
   }, [home, index])
 
-  if (home) return <MoltenInkTemplate {...carol} skipLoader={navigated.current} />
+  if (home)
+    return (
+      <MoltenInkTemplate
+        {...carol}
+        skipLoader={navigated.current}
+        heroSlot={<Phone3D model={asset("models/iphone.glb")} screen={asset("images/hero-screen.webp")} fallback={asset("images/hero.webp")} />}
+      />
+    )
   return <CaseStudyPage key={index} index={index} />
 }

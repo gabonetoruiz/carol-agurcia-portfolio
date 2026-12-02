@@ -69,6 +69,8 @@ export type MoltenInkTemplateProps = {
   reelImage?: string
   /** Transparent cut-out floating in the hero. 558×880 reads best. */
   heroImage?: string
+  /** Replaces the hero cut-out with your own element (e.g. a 3D viewer). It fills a 558×880 box; the page fades and floats it like the image. */
+  heroSlot?: React.ReactNode
   /** Transparent cut-out sitting on the footer sign-off. 433×848 reads best. */
   footImage?: string
   /** Middle line in the footer (services, disciplines). */
@@ -355,6 +357,13 @@ const CSS =
   ".mit-tag{margin:calc(clamp(64px,15vw,250px) * .26 + 8px) 0 0;font-size:10px;font-weight:600;letter-spacing:.16em;line-height:1.4;text-transform:uppercase;opacity:.7}" +
   ".mit-inkc{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}" +
   ".mit-gadget{position:absolute;z-index:3;left:50%;top:56%;width:clamp(150px,19vw,300px);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}" +
+  ".mit-gadget-slot{aspect-ratio:558/880;height:auto;filter:none}" +
+  ".p3d{position:absolute;inset:0}" +
+  ".p3d-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}" +
+  ".p3d-canvas{position:absolute;left:50%;top:50%;height:125%;aspect-ratio:1.2;transform:translate(-50%,-50%);touch-action:pan-y;cursor:grab;outline:none;transition:opacity .5s;-webkit-tap-highlight-color:transparent}" +
+  ".p3d-canvas:focus-visible{outline:2px solid #0d0d0d;outline-offset:-6px;border-radius:12px}" +
+  ".p3d-shadow{position:absolute;left:50%;bottom:-5%;width:78%;height:7%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.28),rgba(0,0,0,0));pointer-events:none}" +
+  ".p3d-hint{position:absolute;left:50%;bottom:-13%;transform:translateX(-50%);font:600 11px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0d0d0d;white-space:nowrap;pointer-events:none;transition:opacity .6s}" +
   ".mit-cue{position:absolute;z-index:2;left:50%;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}" +
   ".mit-reel{position:relative;height:200svh}" +
   ".mit-reel-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}" +
@@ -432,6 +441,7 @@ export function MoltenInkTemplate({
   reelTitle = "Things that melt.",
   reelImage = SITE + "reel.webp",
   heroImage = SITE + "console.webp",
+  heroSlot,
   footImage = SITE + "glove.webp",
   footNote = "Interfaces · Motion · Components",
   socials = [],
@@ -450,7 +460,7 @@ export function MoltenInkTemplate({
   const inkRef = React.useRef(null as HTMLCanvasElement | null)
   const nameRef = React.useRef(null as HTMLSpanElement | null)
   const scriptRef = React.useRef(null as HTMLSpanElement | null)
-  const gadgetRef = React.useRef(null as HTMLImageElement | null)
+  const gadgetRef = React.useRef(null as HTMLElement | null)
   const reelRef = React.useRef(null as HTMLElement | null)
   const reelCardRef = React.useRef(null as HTMLDivElement | null)
   const reelImgRef = React.useRef(null as HTMLImageElement | null)
@@ -474,7 +484,9 @@ export function MoltenInkTemplate({
     let t0 = -1
     const now = () => performance.now() / 1000
     const clock = () => (t0 < 0 ? 0 : skip ? 99 : now() - t0)
-    const pics = [gadgetRef.current, reelImgRef.current].filter(Boolean) as HTMLImageElement[]
+    const gadgetEl = gadgetRef.current
+    const gadgetPic = gadgetEl instanceof HTMLImageElement ? gadgetEl : (gadgetEl?.querySelector("img") as HTMLImageElement | null)
+    const pics = [gadgetPic, reelImgRef.current].filter(Boolean) as HTMLImageElement[]
     const ready = Promise.all(
       pics.map((im) => (im.complete ? Promise.resolve() : new Promise<void>((r) => ((im.onload = () => r()), (im.onerror = () => r()))))),
     )
@@ -706,7 +718,7 @@ export function MoltenInkTemplate({
         const k = still ? 1 : easeOut3(span(t, T.gadgetIn))
         const bob = still ? 0 : Math.sin(tn * 1.3) * 6
         gd.style.opacity = k.toFixed(3)
-        gd.style.transform = "translate(-50%,calc(-50% + " + ((1 - k) * 40 + bob).toFixed(1) + "px)) rotate(" + (still ? 0 : Math.sin(tn * 0.7) * 2.5).toFixed(2) + "deg)"
+        gd.style.transform = "translate(-50%,calc(-50% + " + ((1 - k) * 40 + bob).toFixed(1) + "px)) rotate(" + (still || gd.dataset.slot ? 0 : Math.sin(tn * 0.7) * 2.5).toFixed(2) + "deg)"
       }
 
       // hero ink: a hanging drop over the wordmark, the scripted swoosh, then the pointer
@@ -946,7 +958,13 @@ export function MoltenInkTemplate({
         <p className="mit-tag">{tagline}</p>
         </div>
         <canvas ref={inkRef} className="mit-inkc" aria-hidden="true" />
-        <img ref={gadgetRef} className="mit-gadget" src={heroImage} alt="" width={558} height={880} style={{ opacity: 0 }} />
+        {heroSlot ? (
+          <div ref={gadgetRef as React.RefObject<HTMLDivElement>} className="mit-gadget mit-gadget-slot" data-slot="1" style={{ opacity: 0 }}>
+            {heroSlot}
+          </div>
+        ) : (
+          <img ref={gadgetRef as React.RefObject<HTMLImageElement>} className="mit-gadget" src={heroImage} alt="" width={558} height={880} style={{ opacity: 0 }} />
+        )}
         <div className="mit-cue" aria-hidden="true">
           <svg width="40" height="70" viewBox="0 0 40 70">
             <line x1="20" y1="0" x2="20" y2="44" stroke="#0d0d0d" strokeWidth="2" strokeDasharray="2 5" strokeLinecap="round" />

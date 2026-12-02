@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Logo } from "./logo"
 import { INK_FRAG, inkLife, makeGl, paintText, uploadTex, useFonts } from "@/components/ui/molten-ink-template"
 import { carol, slugOf, works } from "@/content/carol"
 import { caseStudy } from "@/content/case-studies"
@@ -170,8 +171,8 @@ export function CaseStudyPage({ index }: { index: number }) {
   const end = React.useRef<HTMLElement>(null)
   const endInk = React.useRef<HTMLCanvasElement>(null)
   useScrollMotion(root)
-  useInk(hero, heroInk, [1, 0.82, 0.863])
-  useInk(end, endInk, [1, 0.82, 0.863])
+  useInk(hero, heroInk, [1, 0.306, 0.62])
+  useInk(end, endInk, [1, 0.306, 0.62])
 
   return (
     <div ref={root} className="cs" style={{ "--tile": work.tile } as React.CSSProperties}>
@@ -179,8 +180,8 @@ export function CaseStudyPage({ index }: { index: number }) {
       <div className="cs-progress" aria-hidden="true" />
 
       <nav className="cs-nav" aria-label="Primary">
-        <a className="cs-home" href="#/">
-          {carol.fullName}
+        <a className="cs-home" href="#/" aria-label={carol.fullName + ", home"}>
+          <Logo />
         </a>
         <div>
           <a className="cs-pill" href="#mit-works">

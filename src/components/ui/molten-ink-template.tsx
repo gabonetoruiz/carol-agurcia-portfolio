@@ -1,5 +1,6 @@
 "use client"
 
+import { Logo, LOGO_PATH } from "../logo"
 import * as React from "react"
 
 /**
@@ -182,10 +183,16 @@ export const INK_FRAG = [
   "  float rim=1.-smoothstep(1.,1.6,fs);",
   "  col=mix(tex.rgb,vec3(0.05),rim*0.92);",
   " }else{",
-  // ink: flat ink, but where it crosses the text it turns to thin-film chrome
+  // ink: flat ink, but where it crosses the text the letters turn dark, with a faint iridescent rim
   "  vec3 irid=0.55+0.45*cos(6.2832*(f*0.22+q.x*0.0016-q.y*0.001+uTime*0.12+vec3(0.,0.33,0.67)));",
   "  float edge=1.-smoothstep(1.,2.4,f);",
-  "  vec3 chrome=mix(vec3(.97,.97,.95),irid,.18+.82*edge);",
+  "  float bd=.5+.5*sin(f*2.1+q.x*.013-q.y*.021+uTime*.35);",
+  "  float bd2=.5+.5*sin(f*1.1-q.x*.02+q.y*.011-uTime*.25);",
+  "  vec3 steel=mix(vec3(.1,.11,.17),vec3(.25,.27,.34),pow(bd,1.7));",
+  "  steel+=vec3(.03)*pow(bd2,10.);",
+  "  vec3 chrome=mix(steel,irid*vec3(.22,.24,.31),.25+.45*edge);",
+  // keep it a mid-tone steel: capped so the letters stay at 3.5:1 or better against the pink ink
+  "  chrome=min(chrome,vec3(.34,.37,.46));",
   "  col=mix(uInk,chrome,tex.r);",
   " }",
   " gl_FragColor=vec4(col*a,a);",
@@ -193,20 +200,14 @@ export const INK_FRAG = [
 ].join("\n")
 
 // Loader: an X mark of five dots, then a 45-degree dot field that grows out of
-// the centre, melts into stripes and floods pink. The background is navy.
+// the centre, melts into stripes and floods pink. The background is a soft pink.
 const LOADER_FRAG = [
   "precision highp float;",
-  "uniform vec2 uRes;uniform float uDpr;uniform float uT;",
+  "uniform vec2 uRes;uniform float uDpr;uniform float uT;uniform sampler2D uTex;",
   "float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}",
   "float cl(float x){return clamp(x,0.,1.);}",
   "float sp(float t,float a,float b){return cl((t-a)/(b-a));}",
   "float eo(float x){return 1.-pow(1.-x,3.);}",
-  "float markSdf(vec2 q,float t){",
-  " float grow=eo(sp(t,0.,.28));float sp2=eo(sp(t,.3,.8));",
-  " float r=7.*grow+2.*sp2;float d=length(q)-r*(1.-sp2*.25);",
-  " float s=14.*sp2;",
-  " for(int i=0;i<4;i++){float a=.7854+1.5708*float(i);vec2 c=vec2(cos(a),sin(a))*s;d=smin(d,length(q-c)-r*.8,8.*sp2+.01);}",
-  " return d;}",
   "float fieldSdf(vec2 q,float t,float maxD){",
   " float g=34.;mat2 R=mat2(.7071,-.7071,.7071,.7071);vec2 p=R*q;",
   " vec2 cell=floor(p/g);float d=1e5;",
@@ -228,18 +229,20 @@ const LOADER_FRAG = [
   "void main(){",
   " vec2 q=(vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr)-(uRes/uDpr)*vec2(.5,.5);",
   " float maxD=length(uRes/uDpr)*.5;",
-  " vec3 navy=mix(vec3(.02,.05,.15),vec3(.09,.2,.48),cl(.5-q.y/(uRes.y/uDpr)+.2));",
-  " vec3 yel=vec3(1.,.82,.863);",
+  " vec3 navy=mix(vec3(1.,.78,.84),vec3(1.,.84,.89),cl(.5-q.y/(uRes.y/uDpr)+.2));",
+  " vec3 yel=vec3(1.,.306,.62);",
   " float t=uT;vec3 col=navy;",
   // the mark
-  " float md=markSdf(q,t);float mA=(1.-smoothstep(-.8,.8,md))*(1.-sp(t,1.05,1.35));",
-  " vec3 mCol=mix(vec3(1.),yel,sp(t,.82,1.));col=mix(col,mCol,mA);",
+  " vec2 lsz=vec2(.8392,1.)*96.*(.4+.6*eo(sp(t,0.,.3)));vec2 luv=vec2(q.x/lsz.x+.5,.5-q.y/lsz.y);",
+  " float la=(luv.x>0.&&luv.x<1.&&luv.y>0.&&luv.y<1.)?texture2D(uTex,luv).a:0.;",
+  " float mA=la*eo(sp(t,0.,.2))*(1.-sp(t,1.05,1.35));",
+  " vec3 mCol=mix(vec3(.051),yel,sp(t,.82,1.));col=mix(col,mCol,mA);",
   // the field, with a small colour split at its edges
   " float fa=1.-smoothstep(-.8,.8,fieldSdf(q,t,maxD));",
   " float fr=1.-smoothstep(-.8,.8,fieldSdf(q+vec2(1.6,0.),t,maxD));",
   " float fb=1.-smoothstep(-.8,.8,fieldSdf(q-vec2(1.6,0.),t,maxD));",
   " float toY=sp(t,1.8,2.3);",
-  " vec3 dotCol=mix(vec3(1.),yel,toY);dotCol=mix(dotCol,vec3(.051),sp(t,2.15,2.5));",
+  " vec3 dotCol=mix(vec3(.051),yel,toY);dotCol=mix(dotCol,vec3(.051),sp(t,2.15,2.5));",
   " vec3 fcol=vec3(mix(col.r,dotCol.r,fr),mix(col.g,dotCol.g,fa),mix(col.b,dotCol.b,fb));",
   " col=fcol;",
   " gl_FragColor=vec4(col,1.);",
@@ -348,8 +351,8 @@ const CSS =
   ".mit-logo svg{height:34px;width:auto;display:block}" +
   ".mit-pills{display:flex;gap:6px}" +
   ".mit-pill{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none;border:1.5px solid #fff;border-radius:999px;padding:6px 12px;transition:background .25s,color .25s}" +
-  ".mit-pill:hover{background:#ffd1dc;border-color:#ffd1dc;color:#0d0d0d}" +
-  ".mit-pill:focus-visible{outline:2px solid #ffd1dc;outline-offset:3px}" +
+  ".mit-pill:hover{background:#ff4e9e;border-color:#ff4e9e;color:#0d0d0d}" +
+  ".mit-pill:focus-visible{outline:2px solid #ff4e9e;outline-offset:3px}" +
   ".mit-head{position:absolute;z-index:1;left:clamp(16px,2.4vw,34px);right:clamp(16px,2.4vw,34px);top:18%;display:flex;flex-direction:column;align-items:flex-start}" +
   ".mit-mark{margin:0;display:flex;align-items:baseline;gap:.08em;line-height:.86;white-space:nowrap}" +
   ".mit-name{font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:clamp(64px,15vw,250px);letter-spacing:-.035em}" +
@@ -361,7 +364,7 @@ const CSS =
   ".p3d{position:absolute;inset:0}" +
   ".p3d-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}" +
   ".p3d-canvas{position:absolute;left:50%;top:50%;height:125%;aspect-ratio:1.2;transform:translate(-50%,-50%);touch-action:pan-y;cursor:grab;outline:none;transition:opacity .5s;-webkit-tap-highlight-color:transparent}" +
-  ".p3d-canvas:focus-visible{outline:2px solid #ffd1dc;outline-offset:-6px;border-radius:12px}" +
+  ".p3d-canvas:focus-visible{outline:2px solid #ff4e9e;outline-offset:-6px;border-radius:12px}" +
   ".p3d-shadow{position:absolute;left:50%;bottom:-5%;width:78%;height:7%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.28),rgba(0,0,0,0));pointer-events:none}" +
   ".mit-cue{position:absolute;z-index:2;left:50%;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}" +
   ".mit-reel{position:relative;height:200svh}" +
@@ -379,7 +382,7 @@ const CSS =
   ".mit-manifesto span{display:block;overflow:hidden;padding-bottom:.04em}" +
   ".mit-manifesto span i{display:block;font-style:normal;will-change:transform}" +
   ".mit-manifesto span:first-child i{padding-left:38%}" +
-  ".mit-works{position:relative;background:#ffd1dc;color:#0d0d0d;padding:clamp(20px,4vw,60px) clamp(16px,2.4vw,34px) clamp(60px,8vw,120px);isolation:isolate}" +
+  ".mit-works{position:relative;background:#0d0d0d;color:#0d0d0d;padding:clamp(20px,4vw,60px) clamp(16px,2.4vw,34px) clamp(60px,8vw,120px);isolation:isolate}" +
   ".mit-works-c{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}" +
   ".mit-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0}" +
   ".mit-card{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8% 6% 14%}" +
@@ -399,9 +402,9 @@ const CSS =
   ".mit-foot-row > :first-child{justify-self:start}" +
   ".mit-foot-row > :last-child{justify-self:end}" +
   ".mit-foot-row a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}" +
-  ".mit-foot-row a:hover{border-color:#ffd1dc}" +
+  ".mit-foot-row a:hover{border-color:#ff4e9e}" +
   ".mit-foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}" +
-  ".mit-foot-row a:focus-visible{outline:2px solid #ffd1dc;outline-offset:3px}" +
+  ".mit-foot-row a:focus-visible{outline:2px solid #ff4e9e;outline-offset:3px}" +
   "@media (max-width:900px){.mit-foot-row{grid-template-columns:1fr}.mit-foot-row > :last-child{justify-self:start}}" +
   "@media (max-width:720px){.mit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mit-pills{display:none}.mit-manifesto span:first-child i{padding-left:0}}" +
   "@media (max-width:720px) and (orientation:portrait){.mit-head{top:13%}.mit-name{font-size:24vw}.mit-script{font-size:24vw}.mit-mark{flex-wrap:wrap;row-gap:0}.mit-name{line-height:1.22}.mit-script{line-height:1;margin-left:-.14em}.mit-tag{margin-top:calc(24vw * .12 + 8px)}.mit-gadget{top:69%}}" +
@@ -498,6 +501,20 @@ export function MoltenInkTemplate({
     const lc = loaderCanvasRef.current
     const lg = !skip && lc ? makeGl(lc, LOADER_FRAG) : null
     if ((skip || !lg) && loaderEl) loaderEl.style.display = "none"
+    if (lg) {
+      // the logo is painted once into a small texture; the shader just samples it
+      const lt = document.createElement("canvas")
+      lt.width = 256
+      lt.height = 305
+      const lx = lt.getContext("2d")
+      if (lx) {
+        lx.scale(256 / 342.29, 305 / 407.87)
+        lx.fillStyle = "#000"
+        lx.fill(new Path2D(LOGO_PATH))
+        uploadTex(lg, lt)
+        lg.gl.uniform1i(lg.u("uTex"), 0)
+      }
+    }
 
     // ---- ink renderers ----
     const inkGl = inkRef.current ? makeGl(inkRef.current, INK_FRAG) : null
@@ -550,7 +567,7 @@ export function MoltenInkTemplate({
       if (!x) return
       const o = sec.getBoundingClientRect()
       x.scale(dpr, dpr)
-      x.fillStyle = "#ffd1dc"
+      x.fillStyle = "#0d0d0d"
       x.fillRect(0, 0, c.width, c.height)
       const cards = Array.from(sec.querySelectorAll("[data-card]")) as HTMLElement[]
       cards.forEach((el, i) => {
@@ -777,7 +794,7 @@ export function MoltenInkTemplate({
           }
           blobs.push({ x: b.x, y: b.y + (1 - k) * 18 * unit, r: b.r * Math.sqrt(k) })
         }
-        draw(inkGl, heroBox, blobs.slice(-64), 0, [1, 0.82, 0.863], tn)
+        draw(inkGl, heroBox, blobs.slice(-64), 0, [1, 0.306, 0.62], tn)
       }
 
       // showreel: the panel grows from an inset card to full bleed
@@ -893,7 +910,7 @@ export function MoltenInkTemplate({
           }
           if (footTrail.length - i <= room) blobs.push({ x: b.x, y: b.y + (1 - k) * 22, r: b.r * Math.sqrt(k) })
         }
-        draw(footGl, footBox, blobs.slice(0, 64), 0, [1, 0.82, 0.863], tn)
+        draw(footGl, footBox, blobs.slice(0, 64), 0, [1, 0.306, 0.62], tn)
       }
     }
     raf = requestAnimationFrame(frame)
@@ -922,9 +939,7 @@ export function MoltenInkTemplate({
         </div>
         <nav className="mit-nav" aria-label="Primary">
           <a className="mit-logo" href="#" aria-label="Carol Agurcia, home">
-            <svg viewBox="0 0 342.29 407.87" aria-hidden="true">
-              <path fill="currentColor" d="M145.9,183.31l-43.18,94.58c10.55,14.49,23.24,26.41,38.8,34.68,16.87,8.69,34.9,12.06,54.05,8.23l5.73,14.16C109,343.48,19.06,298.43,2.97,202.15-9.31,128.72,16.31,58.86,83.87,23.23,158.84-14.5,240.54-4.51,310.98,40.51l.71,91.4-25.06-.02c-4.79-25.22-14.27-47.94-28.81-68.47-20.52-26.94-48.85-46.03-83.55-43.33-39.56,3.08-69.67,33.95-86.06,68.83-14.17,30.76-19.49,63.94-17.03,97.95,2.16,26.82,9.13,52.04,21.63,75.1l85.57-177.28,89.86,177.03c10.21-18.35,16.09-37.17,19.56-57.61l23.82-.1.07,78.74c-7.23,7.79-14.24,14.58-22.23,20.72l52.83,104.27-82.02.13L145.9,183.31ZM14.86,407.85l109.27-.21-54.77-97.01L14.86,407.85Z" />
-            </svg>
+            <Logo />
           </a>
           <div className="mit-pills">
             {nav.map((l) => (

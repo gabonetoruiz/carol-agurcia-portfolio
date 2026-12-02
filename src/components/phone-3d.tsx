@@ -27,7 +27,6 @@ export function Phone3D({ model, screen, fallback }: Props) {
   const hostRef = React.useRef<HTMLDivElement>(null)
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const [ready, setReady] = React.useState(false)
-  const [touched, setTouched] = React.useState(false)
 
   React.useEffect(() => {
     const host = hostRef.current
@@ -168,7 +167,6 @@ export function Phone3D({ model, screen, fallback }: Props) {
       const markTouched = () => {
         if (touchedFlag) return
         touchedFlag = true
-        setTouched(true)
       }
       const down = (e: PointerEvent) => {
         dragging = true
@@ -335,9 +333,6 @@ export function Phone3D({ model, screen, fallback }: Props) {
         style={{ opacity: ready ? 1 : 0 }}
       />
       <span className="p3d-shadow" aria-hidden="true" />
-      <span className="p3d-hint" aria-hidden="true" style={{ opacity: ready && !touched ? 1 : 0 }}>
-        Drag to rotate
-      </span>
     </div>
   )
 }

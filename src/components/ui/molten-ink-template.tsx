@@ -363,7 +363,6 @@ const CSS =
   ".p3d-canvas{position:absolute;left:50%;top:50%;height:125%;aspect-ratio:1.2;transform:translate(-50%,-50%);touch-action:pan-y;cursor:grab;outline:none;transition:opacity .5s;-webkit-tap-highlight-color:transparent}" +
   ".p3d-canvas:focus-visible{outline:2px solid #ffd1dc;outline-offset:-6px;border-radius:12px}" +
   ".p3d-shadow{position:absolute;left:50%;bottom:-5%;width:78%;height:7%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.28),rgba(0,0,0,0));pointer-events:none}" +
-  ".p3d-hint{position:absolute;left:50%;bottom:-13%;transform:translateX(-50%);font:600 11px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .6s}" +
   ".mit-cue{position:absolute;z-index:2;left:50%;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}" +
   ".mit-reel{position:relative;height:200svh}" +
   ".mit-reel-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}" +

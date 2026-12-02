@@ -22,3 +22,6 @@ body {
   background: var(--color-background);
   color: var(--color-foreground);
 }
+
+/* the site is black: avoid a white flash on overscroll */
+html{background:#0d0d0d}

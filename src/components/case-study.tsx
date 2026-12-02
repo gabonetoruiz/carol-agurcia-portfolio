@@ -170,7 +170,7 @@ export function CaseStudyPage({ index }: { index: number }) {
   const end = React.useRef<HTMLElement>(null)
   const endInk = React.useRef<HTMLCanvasElement>(null)
   useScrollMotion(root)
-  useInk(hero, heroInk, [0.05, 0.05, 0.05])
+  useInk(hero, heroInk, [1, 0.82, 0.863])
   useInk(end, endInk, [1, 0.82, 0.863])
 
   return (

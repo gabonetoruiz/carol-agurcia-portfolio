@@ -239,7 +239,7 @@ const LOADER_FRAG = [
   " float fr=1.-smoothstep(-.8,.8,fieldSdf(q+vec2(1.6,0.),t,maxD));",
   " float fb=1.-smoothstep(-.8,.8,fieldSdf(q-vec2(1.6,0.),t,maxD));",
   " float toY=sp(t,1.8,2.3);",
-  " vec3 dotCol=mix(vec3(1.),yel,toY);",
+  " vec3 dotCol=mix(vec3(1.),yel,toY);dotCol=mix(dotCol,vec3(.051),sp(t,2.15,2.5));",
   " vec3 fcol=vec3(mix(col.r,dotCol.r,fr),mix(col.g,dotCol.g,fa),mix(col.b,dotCol.b,fb));",
   " col=fcol;",
   " gl_FragColor=vec4(col,1.);",
@@ -336,7 +336,7 @@ export function paintText(ctx: CanvasRenderingContext2D, el: HTMLElement, origin
 // ---------------------------------------------------------------------------
 
 const CSS =
-  ".mit-root{position:relative;width:100%;background:#ffd1dc;color:#0d0d0d;font-family:'Inter Tight',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}" +
+  ".mit-root{position:relative;width:100%;background:#0d0d0d;color:#fff;font-family:'Inter Tight',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}" +
   ".mit-root *{box-sizing:border-box}" +
   ".mit-root img{max-width:none}" +
   ".mit-hero{position:relative;overflow:hidden;isolation:isolate}" +
@@ -344,12 +344,12 @@ const CSS =
   ".mit-loader canvas{position:absolute;inset:0;width:100%;height:100%;display:block}" +
   ".mit-nav{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:clamp(14px,2vw,26px) clamp(16px,2.4vw,34px);pointer-events:none}" +
   ".mit-nav a{pointer-events:auto}" +
-  ".mit-x{width:22px;height:22px;display:block;color:#0d0d0d}" +
-  ".mit-orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:24px;color:#0d0d0d}" +
+  ".mit-x{width:22px;height:22px;display:block;color:#fff}" +
+  ".mit-orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:24px;color:#fff}" +
   ".mit-pills{display:flex;gap:6px}" +
-  ".mit-pill{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0d0d0d;text-decoration:none;border:1.5px solid #0d0d0d;border-radius:999px;padding:6px 12px;transition:background .25s,color .25s}" +
-  ".mit-pill:hover{background:#0d0d0d;color:#ffd1dc}" +
-  ".mit-pill:focus-visible{outline:2px solid #0d0d0d;outline-offset:3px}" +
+  ".mit-pill{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none;border:1.5px solid #fff;border-radius:999px;padding:6px 12px;transition:background .25s,color .25s}" +
+  ".mit-pill:hover{background:#ffd1dc;border-color:#ffd1dc;color:#0d0d0d}" +
+  ".mit-pill:focus-visible{outline:2px solid #ffd1dc;outline-offset:3px}" +
   ".mit-head{position:absolute;z-index:1;left:clamp(16px,2.4vw,34px);right:clamp(16px,2.4vw,34px);top:18%;display:flex;flex-direction:column;align-items:flex-start}" +
   ".mit-mark{margin:0;display:flex;align-items:baseline;gap:.08em;line-height:.86;white-space:nowrap}" +
   ".mit-name{font-family:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;font-weight:800;font-size:clamp(64px,15vw,250px);letter-spacing:-.035em}" +
@@ -361,9 +361,9 @@ const CSS =
   ".p3d{position:absolute;inset:0}" +
   ".p3d-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}" +
   ".p3d-canvas{position:absolute;left:50%;top:50%;height:125%;aspect-ratio:1.2;transform:translate(-50%,-50%);touch-action:pan-y;cursor:grab;outline:none;transition:opacity .5s;-webkit-tap-highlight-color:transparent}" +
-  ".p3d-canvas:focus-visible{outline:2px solid #0d0d0d;outline-offset:-6px;border-radius:12px}" +
+  ".p3d-canvas:focus-visible{outline:2px solid #ffd1dc;outline-offset:-6px;border-radius:12px}" +
   ".p3d-shadow{position:absolute;left:50%;bottom:-5%;width:78%;height:7%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.28),rgba(0,0,0,0));pointer-events:none}" +
-  ".p3d-hint{position:absolute;left:50%;bottom:-13%;transform:translateX(-50%);font:600 11px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0d0d0d;white-space:nowrap;pointer-events:none;transition:opacity .6s}" +
+  ".p3d-hint{position:absolute;left:50%;bottom:-13%;transform:translateX(-50%);font:600 11px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .6s}" +
   ".mit-cue{position:absolute;z-index:2;left:50%;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}" +
   ".mit-reel{position:relative;height:200svh}" +
   ".mit-reel-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}" +
@@ -374,13 +374,13 @@ const CSS =
   ".mit-reel-cap small{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.8}" +
   ".mit-about{position:relative;z-index:2;margin-top:-14svh;padding:calc(14svh + clamp(40px,7vw,110px)) clamp(16px,2.4vw,34px) clamp(40px,6vw,90px)}" +
   ".mit-about-edge{position:absolute;left:0;top:0;width:100%;height:14svh;display:block}" +
-  ".mit-about-body{position:relative;background:#ffd1dc}" +
+  ".mit-about-body{position:relative;background:#0d0d0d}" +
   ".mit-kicker{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;opacity:.6;margin:0 0 16px}" +
   ".mit-manifesto{margin:0;font-weight:500;font-size:clamp(26px,4.4vw,72px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase}" +
   ".mit-manifesto span{display:block;overflow:hidden;padding-bottom:.04em}" +
   ".mit-manifesto span i{display:block;font-style:normal;will-change:transform}" +
   ".mit-manifesto span:first-child i{padding-left:38%}" +
-  ".mit-works{position:relative;padding:clamp(20px,4vw,60px) clamp(16px,2.4vw,34px) clamp(60px,8vw,120px);isolation:isolate}" +
+  ".mit-works{position:relative;background:#ffd1dc;color:#0d0d0d;padding:clamp(20px,4vw,60px) clamp(16px,2.4vw,34px) clamp(60px,8vw,120px);isolation:isolate}" +
   ".mit-works-c{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}" +
   ".mit-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0}" +
   ".mit-card{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8% 6% 14%}" +
@@ -390,7 +390,7 @@ const CSS =
   ".mit-card a:focus-visible{outline:2px solid #0d0d0d;outline-offset:-6px}" +
   ".mit-meta{position:absolute;left:8%;right:8%;bottom:7%;display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.06em}" +
   ".mit-meta span:last-child{opacity:.55}" +
-  ".mit-foot{position:relative;background:#0d0d0d;color:#ffd1dc;isolation:isolate;overflow:hidden;min-height:clamp(340px,58svh,620px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,40px) clamp(16px,2.4vw,34px)}" +
+  ".mit-foot{position:relative;background:#0d0d0d;color:#fff;isolation:isolate;overflow:hidden;min-height:clamp(340px,58svh,620px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,40px) clamp(16px,2.4vw,34px)}" +
   ".mit-foot-c{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}" +
   ".mit-sign{position:relative;margin:0 0 calc(clamp(64px,9.4vw,170px) * 1.06 - clamp(48px,11vw,190px) * .42 + 18px);display:flex;justify-content:center}" +
   ".mit-sign b{font-weight:800;font-size:clamp(48px,11vw,190px);letter-spacing:-.045em;line-height:.85;white-space:nowrap;text-transform:uppercase}" +
@@ -399,7 +399,7 @@ const CSS =
   ".mit-foot-row{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px 24px;font-size:11px;font-weight:600;letter-spacing:.12em;line-height:1.4;text-transform:uppercase}" +
   ".mit-foot-row > :first-child{justify-self:start}" +
   ".mit-foot-row > :last-child{justify-self:end}" +
-  ".mit-foot-row a{color:#ffd1dc;text-decoration:none;border-bottom:1px solid rgba(255,209,220,.4)}" +
+  ".mit-foot-row a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}" +
   ".mit-foot-row a:hover{border-color:#ffd1dc}" +
   ".mit-foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}" +
   ".mit-foot-row a:focus-visible{outline:2px solid #ffd1dc;outline-offset:3px}" +
@@ -778,7 +778,7 @@ export function MoltenInkTemplate({
           }
           blobs.push({ x: b.x, y: b.y + (1 - k) * 18 * unit, r: b.r * Math.sqrt(k) })
         }
-        draw(inkGl, heroBox, blobs.slice(-64), 0, [0.05, 0.05, 0.05], tn)
+        draw(inkGl, heroBox, blobs.slice(-64), 0, [1, 0.82, 0.863], tn)
       }
 
       // showreel: the panel grows from an inset card to full bleed
@@ -967,8 +967,8 @@ export function MoltenInkTemplate({
         )}
         <div className="mit-cue" aria-hidden="true">
           <svg width="40" height="70" viewBox="0 0 40 70">
-            <line x1="20" y1="0" x2="20" y2="44" stroke="#0d0d0d" strokeWidth="2" strokeDasharray="2 5" strokeLinecap="round" />
-            <path d="M20 44 C34 48 38 60 28 66 C22 70 12 69 8 63 C3 55 9 47 20 44 Z" fill="#0d0d0d" />
+            <line x1="20" y1="0" x2="20" y2="44" stroke="#fff" strokeWidth="2" strokeDasharray="2 5" strokeLinecap="round" />
+            <path d="M20 44 C34 48 38 60 28 66 C22 70 12 69 8 63 C3 55 9 47 20 44 Z" fill="#fff" />
           </svg>
           Scroll
         </div>
@@ -988,7 +988,7 @@ export function MoltenInkTemplate({
 
       <section ref={aboutRef} id="mit-about" className="mit-about" aria-label="About">
         <svg className="mit-about-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path ref={edgeRef} d="M0,100 C25,15 75,15 100,100 L100,101 L0,101 Z" fill="#ffd1dc" />
+          <path ref={edgeRef} d="M0,100 C25,15 75,15 100,100 L100,101 L0,101 Z" fill="#0d0d0d" />
         </svg>
         <div className="mit-about-body">
           <p className="mit-kicker">{kicker}</p>

@@ -22,7 +22,6 @@ import * as React from "react"
  * loader is its own shader. React is the only dependency.
  */
 
-const SITE = "https://kedhar-components.pages.dev/molten-ink-template/"
 const FONT_HREF = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Bricolage+Grotesque:opsz,wght@96,800&display=swap"
 
 export type MoltenWork = {
@@ -89,7 +88,7 @@ const TILES = ["#ff4b3a", "#9ff27a", "#ff6a1a", "#c9a7ff", "#4aa3ff", "#ffc2a1",
 const KINDS = ["Interface", "Motion", "Components", "Brand", "Prototype", "Interface", "Motion", "Components", "Brand", "Prototype", "Interface", "Motion"]
 
 const DEFAULT_WORKS: MoltenWork[] = Array.from({ length: 12 }, (_, i) => ({
-  image: SITE + "gadget-" + String(i + 1).padStart(2, "0") + ".webp",
+  image: "",
   title: "Client " + (i + 1),
   kind: KINDS[i],
   year: String(2026 - (i % 3)),
@@ -97,7 +96,7 @@ const DEFAULT_WORKS: MoltenWork[] = Array.from({ length: 12 }, (_, i) => ({
 }))
 
 const DEFAULT_MANIFESTO = [
-  "Kedhar is a one-person",
+  "I am a one-person",
   "design studio built on craft and curiosity.",
   "I melt for lovingly made interfaces,",
   "motion and components.",
@@ -425,12 +424,12 @@ export function useFonts() {
 
 export function MoltenInkTemplate({
   height = "100svh",
-  name = "Kedhar",
-  script = "studio",
+  name = "",
+  script = "",
   tagline = "A small studio for interfaces, motion and components",
   manifesto = DEFAULT_MANIFESTO,
   works = DEFAULT_WORKS,
-  email = "kedhareswer.12110626@gmail.com",
+  email = "",
   signoff = "Reach out",
   fullName,
   nav = [
@@ -441,10 +440,10 @@ export function MoltenInkTemplate({
   kicker = "Who I am",
   reelLabel = "Showreel 2026",
   reelTitle = "Things that melt.",
-  reelImage = SITE + "reel.webp",
-  heroImage = SITE + "console.webp",
+  reelImage = "",
+  heroImage = "",
   heroSlot,
-  footImage = SITE + "glove.webp",
+  footImage = "",
   footNote = "Interfaces · Motion · Components",
   socials = [],
   year = String(new Date().getFullYear()),

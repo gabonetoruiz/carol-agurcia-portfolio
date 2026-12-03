@@ -18,8 +18,6 @@ import type { MoltenInkTemplateProps, MoltenWork } from "@/components/ui/molten-
 /** URL for a file in /public, correct both locally and on GitHub Pages: asset("images/fintech.webp"). */
 export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, "")
 
-// Template placeholder images (hosted by the template author). TODO: replace with Carol's.
-const PLACEHOLDER = "https://kedhar-components.pages.dev/molten-ink-template/"
 const cover = (slug: string) => asset("images/projects/" + slug + "/cover.webp")
 
 // Projects from Carol's previous site. TODO: the years are filler; confirm them.
@@ -62,7 +60,7 @@ export const carol: MoltenInkTemplateProps = {
   reelTitle: "Design that ships.",
   reelImage: asset("images/reel.webp"),
   heroImage: asset("images/hero.webp"),
-  footImage: PLACEHOLDER + "glove.webp", // TODO: optional; keep or replace
+  footImage: asset("images/glove.webp"),
 
   kicker: "About Carol",
   manifesto: [

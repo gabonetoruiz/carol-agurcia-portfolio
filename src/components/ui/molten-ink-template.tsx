@@ -369,7 +369,7 @@ const CSS =
   ".mit-cue{position:absolute;z-index:2;left:50%;bottom:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}" +
   ".mit-reel{position:relative;height:200svh}" +
   ".mit-reel-pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}" +
-  ".mit-reel-card{position:relative;width:100%;height:100%;overflow:hidden;background:#0a2bd8;will-change:clip-path}" +
+  ".mit-reel-card{position:relative;width:100%;height:100%;overflow:hidden;background:#0d0d0d;will-change:clip-path}" +
   ".mit-reel-card img{position:absolute;left:50%;top:50%;width:120%;height:120%;object-fit:cover;transform:translate(-50%,-50%)}" +
   ".mit-reel-cap{position:absolute;left:clamp(16px,2.4vw,34px);bottom:clamp(16px,3vw,40px);color:#fff;display:flex;flex-direction:column;gap:10px}" +
   ".mit-reel-cap b{font-size:clamp(28px,5vw,72px);font-weight:800;letter-spacing:-.04em;line-height:1.25}" +
@@ -980,7 +980,7 @@ export function MoltenInkTemplate({
       <section ref={reelRef} className="mit-reel" aria-label="Showreel">
         <div className="mit-reel-pin">
           <div ref={reelCardRef} className="mit-reel-card">
-            <img ref={reelImgRef} src={reelImage} alt="" width={1536} height={1024} />
+            <img ref={reelImgRef} src={reelImage} alt="" width={2880} height={1620} />
             <div className="mit-reel-cap">
               <small>{reelLabel}</small>
               <b>{reelTitle}</b>

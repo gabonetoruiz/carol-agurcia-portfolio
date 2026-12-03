@@ -60,7 +60,7 @@ export const carol: MoltenInkTemplateProps = {
 
   reelLabel: "Selected work 2020 — 2025",
   reelTitle: "Design that ships.",
-  reelImage: PLACEHOLDER + "reel.webp", // TODO: Carol's showreel or hero shot
+  reelImage: asset("images/reel.webp"),
   heroImage: asset("images/hero.webp"),
   footImage: PLACEHOLDER + "glove.webp", // TODO: optional; keep or replace
 

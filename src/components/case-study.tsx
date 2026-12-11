@@ -173,6 +173,11 @@ export function CaseStudyPage({ index }: { index: number }) {
   useScrollMotion(root)
   useInk(hero, heroInk, [1, 0.306, 0.62])
   useInk(end, endInk, [1, 0.306, 0.62])
+  const zoom = React.useRef<HTMLDialogElement>(null)
+  const [zoomed, setZoomed] = React.useState<{ src: string; alt: string } | null>(null)
+  React.useEffect(() => {
+    if (zoomed) zoom.current?.showModal()
+  }, [zoomed])
 
   return (
     <div ref={root} className="cs" style={{ "--tile": work.tile } as React.CSSProperties}>
@@ -280,9 +285,9 @@ export function CaseStudyPage({ index }: { index: number }) {
           <div className="cs-screens">
             {data.screens.map((s, i) => (
               <figure key={s.title} data-reveal="" style={{ "--i": i } as React.CSSProperties}>
-                <div className="cs-shot" data-scroll="">
+                <button type="button" className="cs-shot" data-scroll="" aria-label={"Enlarge " + s.title} onClick={() => setZoomed({ src: s.image, alt: work.title + ": " + s.title })}>
                   <img src={s.image} alt={work.title + ": " + s.title} loading="lazy" />
-                </div>
+                </button>
                 <figcaption>
                   <b>{s.title}</b>
                   {s.caption}
@@ -297,6 +302,14 @@ export function CaseStudyPage({ index }: { index: number }) {
           <cite>{data.quote.by}</cite>
         </blockquote>
       </main>
+
+      {/* any click closes it; Esc is native */}
+      <dialog ref={zoom} className="cs-zoom" aria-label={zoomed?.alt} onClose={() => setZoomed(null)} onClick={() => zoom.current?.close()}>
+        {zoomed && <img src={zoomed.src} alt={zoomed.alt} />}
+        <button type="button" className="cs-pill">
+          Close
+        </button>
+      </dialog>
 
       <footer ref={end} className="cs-next" data-scroll="">
         <a href={next.href}>

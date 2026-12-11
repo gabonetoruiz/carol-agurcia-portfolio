@@ -303,13 +303,13 @@ export function uploadTex(g: Gl, src: HTMLCanvasElement) {
 
 type Blob = { x: number; y: number; r: number; born: number; hold: number }
 
-/** Draw an element's text into a mask canvas at its on-screen place, in white. */
-export function paintText(ctx: CanvasRenderingContext2D, el: HTMLElement, origin: DOMRect, dpr: number) {
+/** Draw an element's text into a canvas at its on-screen place, white (a mask) unless told otherwise. */
+export function paintText(ctx: CanvasRenderingContext2D, el: HTMLElement, origin: DOMRect, dpr: number, color = "#fff") {
   const cs = getComputedStyle(el)
   const r = el.getBoundingClientRect()
   ctx.save()
   ctx.scale(dpr, dpr)
-  ctx.fillStyle = "#fff"
+  ctx.fillStyle = color
   ctx.textBaseline = "alphabetic"
   ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily
   const ls = parseFloat(cs.letterSpacing)
@@ -381,21 +381,21 @@ const CSS =
   ".mit-manifesto span{display:block;overflow:hidden;padding-bottom:.04em}" +
   ".mit-manifesto span i{display:block;font-style:normal;will-change:transform}" +
   ".mit-manifesto span:first-child i{padding-left:38%}" +
-  ".mit-works{position:relative;background:#0d0d0d;color:#0d0d0d;padding:clamp(20px,4vw,60px) clamp(16px,2.4vw,34px) clamp(60px,8vw,120px);isolation:isolate}" +
-  ".mit-works-c{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}" +
-  ".mit-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0}" +
+  ".mit-works{position:relative;background:#0d0d0d;color:#fff;padding:clamp(20px,4vw,60px) clamp(16px,2.4vw,34px) clamp(60px,8vw,120px);isolation:isolate}" +
+  ".mit-works-c{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}" +
+  ".mit-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0}" +
   ".mit-card{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8% 6% 14%}" +
-  ".mit-card img{width:62%;height:62%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.8,.2,1)}" +
+  ".mit-card img{position:relative;z-index:2;width:62%;height:62%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.8,.2,1)}" +
   ".mit-card:hover img{transform:scale(1.06) rotate(-3deg)}" +
-  ".mit-card a{position:absolute;inset:0;border-radius:4px}" +
-  ".mit-card a:focus-visible{outline:2px solid #0d0d0d;outline-offset:-6px}" +
-  ".mit-meta{position:absolute;left:8%;right:8%;bottom:7%;display:flex;justify-content:space-between;font-size:11px;font-weight:600;letter-spacing:.06em}" +
-  ".mit-meta span:last-child{opacity:.55}" +
+  ".mit-card a{position:absolute;inset:0;z-index:3;border-radius:4px}" +
+  ".mit-card a:focus-visible{outline:2px solid #ff4e9e;outline-offset:-6px}" +
+  ".mit-meta{position:absolute;left:8%;right:8%;bottom:7%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.06em}" +
+  ".mit-meta span:last-child{opacity:.65}" +
   ".mit-foot{position:relative;background:#0d0d0d;color:#fff;isolation:isolate;overflow:hidden;min-height:clamp(340px,58svh,620px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,40px) clamp(16px,2.4vw,34px)}" +
   ".mit-foot-c{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}" +
   ".mit-sign{position:relative;margin:0 0 calc(clamp(64px,9.4vw,170px) * 1.06 - clamp(48px,11vw,190px) * .42 + 18px);display:flex;justify-content:center}" +
   ".mit-sign b{font-weight:800;font-size:clamp(48px,11vw,190px);letter-spacing:-.045em;line-height:.85;white-space:nowrap;text-transform:uppercase}" +
-  ".mit-gl{position:relative;display:inline-block}" +
+  ".mit-sign a{color:inherit;text-decoration:none}.mit-sign a:focus-visible{outline:2px solid #ff4e9e;outline-offset:8px}.mit-gl{position:relative;display:inline-block}" +
   ".mit-glove{position:absolute;z-index:2;left:50%;top:50%;width:clamp(64px,9.4vw,170px);max-width:none;height:auto;transform:translate(-50%,-46%) rotate(-6deg);pointer-events:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}" +
   ".mit-foot-row{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px 24px;font-size:11px;font-weight:600;letter-spacing:.12em;line-height:1.4;text-transform:uppercase}" +
   ".mit-foot-row > :first-child{justify-self:start}" +
@@ -405,7 +405,7 @@ const CSS =
   ".mit-foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}" +
   ".mit-foot-row a:focus-visible{outline:2px solid #ff4e9e;outline-offset:3px}" +
   "@media (max-width:900px){.mit-foot-row{grid-template-columns:1fr}.mit-foot-row > :last-child{justify-self:start}}" +
-  "@media (max-width:720px){.mit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mit-pills{display:none}.mit-manifesto span:first-child i{padding-left:0}}" +
+  "@media (max-width:720px){.mit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mit-manifesto span:first-child i{padding-left:0}}" +
   "@media (max-width:720px) and (orientation:portrait){.mit-head{top:13%}.mit-name{font-size:24vw}.mit-script{font-size:24vw}.mit-mark{flex-wrap:wrap;row-gap:0}.mit-name{line-height:1.22}.mit-script{line-height:1;margin-left:-.14em}.mit-tag{margin-top:calc(24vw * .12 + 8px)}.mit-gadget{top:69%}}" +
   "@media (prefers-reduced-motion:reduce){.mit-card img{transition:none}}"
 
@@ -586,6 +586,8 @@ export function MoltenInkTemplate({
         x.fillText((w && w.title) || "", r.left - o.left - r.width * 0.04, r.top - o.top + r.height * 0.5)
         x.restore()
       })
+      // the names are white in the page; inside the blob this dark copy covers them
+      sec.querySelectorAll<HTMLElement>(".mit-meta span").forEach((el, i) => paintText(x, el, o, 1, i % 2 ? "rgba(13,13,13,.75)" : "#0d0d0d"))
       uploadTex(worksGl, c)
     }
 
@@ -833,8 +835,11 @@ export function MoltenInkTemplate({
         const inside = px > r.left && px < r.right && py > r.top && py < r.bottom
         if (!still) wander += 0.004
         const tw = still ? 0 : tn
-        const tx = inside ? px - r.left : worksBox.w * (0.5 + 0.36 * Math.sin(wander * 2.1))
-        const ty = inside
+        const focused = sec.querySelector(".mit-card a:focus-visible")?.getBoundingClientRect()
+        const tx = focused ? focused.left + focused.width / 2 - r.left : inside ? px - r.left : worksBox.w * (0.5 + 0.36 * Math.sin(wander * 2.1))
+        const ty = focused
+          ? focused.top + focused.height / 2 - r.top
+          : inside
           ? py - r.top
           : clamp01((vh * 0.5 - r.top) / Math.max(1, worksBox.h)) * worksBox.h + Math.sin(wander * 3.3) * worksBox.h * 0.08
         if (!chainInit) {
@@ -1031,6 +1036,7 @@ export function MoltenInkTemplate({
       <footer ref={footRef} id="mit-contact" className="mit-foot">
         <canvas ref={footCanvasRef} className="mit-foot-c" aria-hidden="true" />
         <h2 className="mit-sign">
+          <a href={"mailto:" + email} aria-label={signoff + ": email " + email}>
           <b ref={signRef}>
             {signFirst.slice(0, -1)}
             <span className="mit-gl">
@@ -1039,6 +1045,7 @@ export function MoltenInkTemplate({
             </span>
             {signRest ? " " + signRest : ""}
           </b>
+          </a>
         </h2>
         <div className="mit-foot-row">
           <span className="mit-foot-links">

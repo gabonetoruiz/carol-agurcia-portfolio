@@ -30,8 +30,8 @@ const studies: Record<string, CaseStudy> = {
     overview: ["Music fandom, turned into", "a fast, engaging and", "competitive experience,", "without the complexity."],
     challenge: [
       { title: "Emotion meets structure", body: "Music is subjective and emotional, while brackets and competitions are structured by nature. The main challenge was translating that emotional decision-making into a clear, intuitive product that feels playful rather than analytical." },
-      { title: "Quick comparisons", body: "How do users compare artists quickly and confidently? How do we keep the experience fun instead of mentally heavy?" },
-      { title: "Repeat engagement", body: "How do we encourage repeat engagement?" },
+      { title: "Quick comparisons", body: "Users need to compare artists quickly and confidently, and the experience has to stay fun instead of mentally heavy." },
+      { title: "Repeat engagement", body: "The experience also has to give people a reason to come back." },
     ],
     stats: [
       { value: 12, suffix: "", label: "Screens in this case" },
@@ -45,13 +45,13 @@ const studies: Record<string, CaseStudy> = {
       ["Outcome and learnings", "Artistory delivers a competitive music experience that feels intuitive, expressive, and engaging. This project reinforced the importance of sequencing complexity, designing for emotion, and using visual confidence to support decision-making."],
     ),
     screens: screens("artistory", [
-      ["Matchups", "Bold visuals that match the energy of music culture."],
-      ["Brackets", "One focused decision at a time."],
-      ["Competition", "Immediate feedback that keeps users moving."],
+      ["Scores", "Your total score, recent rounds and the artists you played."],
+      ["Matchup", "Two artists, one focused decision."],
+      ["Game start", "One clear button to start playing."],
     ]),
     quote: { text: "Designed for clarity, momentum and emotional engagement.", by: "Design focus · Artistory" },
   },
-  "nebula": {
+  "nevula": {
     summary: "A SaaS dashboard that brings sales, inventory and payments together in one workspace for online businesses.",
     facts: facts("UI/UX Designer", "14 weeks", "Product team", "Figma"),
     overview: ["One calm workspace", "for the daily work of", "running a store: sales,", "stock and payments."],
@@ -71,12 +71,12 @@ const studies: Record<string, CaseStudy> = {
       ["Design", "Build dark, high-contrast layouts for tables, forms and charts."],
       ["Refine", "Align spacing, states and components across the product."],
     ),
-    screens: screens("nebula", [
-      ["Customers", "Searchable tables that are easy to scan."],
-      ["Inventory", "Stock details organised in clear sections."],
-      ["Payments", "Money in and out, readable at a glance."],
+    screens: screens("nevula", [
+      ["Inventory", "Searchable tables that are easy to scan."],
+      ["Product details", "Photos, prices, variants and stock in clear sections."],
+      ["Payments", "Supplier invoices and what is still owed, at a glance."],
     ]),
-    quote: { text: "Show the data people need, and keep the rest one step away.", by: "Design principle · Nebula" },
+    quote: { text: "Show the data people need, and keep the rest one step away.", by: "Design principle · Nevula" },
   },
   "wimbo": {
     summary: "A playful music app where people learn, create songs and share them through games and challenges.",
@@ -101,7 +101,7 @@ const studies: Record<string, CaseStudy> = {
     screens: screens("wimbo", [
       ["Sign in", "A quick, friendly entry point."],
       ["Workshop", "A visible path through each lesson."],
-      ["Rewards", "Progress celebrated at the right moment."],
+      ["Upgrade", "A one-time purchase and a monthly plan, side by side."],
     ]),
     quote: { text: "Learning by playing, one beat at a time.", by: "Design principle · Wimbo" },
   },
@@ -126,9 +126,9 @@ const studies: Record<string, CaseStudy> = {
       ["Refine", "Simplify forms and confirmation states."],
     ),
     screens: screens("chao", [
-      ["Welcome", "An inviting first screen with clear choices."],
+      ["Home", "The loyalty program, the story and the services up front."],
       ["Menu", "Dishes presented with photos first."],
-      ["Loyalty", "Points and progress in one view."],
+      ["Loyalty", "A QR code to collect points at the counter."],
     ]),
     quote: { text: "A small moment of calm, before you even arrive.", by: "Design principle · CHAO" },
   },
@@ -154,7 +154,7 @@ const studies: Record<string, CaseStudy> = {
     ),
     screens: screens("ignition", [
       ["Staking", "Balances and history together."],
-      ["Transactions", "Focused dialogs for one action."],
+      ["Profile", "Account, verification and wallets in one place."],
       ["Sales", "Cards that show status at a glance."],
     ]),
     quote: { text: "Every step should say what happens next.", by: "Design principle · Ignition" },
@@ -186,8 +186,8 @@ const studies: Record<string, CaseStudy> = {
     ]),
     quote: { text: "Lead with the promise, then show how it works.", by: "Design principle · PAID Network" },
   },
-  "paid-india": {
-    summary: "A responsive landing page introducing PAID India and how to take part in new project launches.",
+  "paid-network-asia": {
+    summary: "A responsive landing page introducing PAID Network Asia and how to take part in new project launches.",
     facts: facts("UI/UX Designer", "5 weeks", "Product team", "Figma"),
     overview: ["A launch page that", "explains what it is", "and how to join,", "on any screen."],
     challenge: [
@@ -206,12 +206,12 @@ const studies: Record<string, CaseStudy> = {
       ["Design", "Pair space imagery with strong type and an orange accent."],
       ["Refine", "Adapt every section for mobile."],
     ),
-    screens: screens("paid-india", [
+    screens: screens("paid-network-asia", [
       ["Hero", "The value stated at first glance."],
       ["About", "Context in short blocks."],
       ["How it works", "A sequence that is easy to follow."],
     ]),
-    quote: { text: "If the first screen is clear, people keep scrolling.", by: "Design principle · PAID India" },
+    quote: { text: "If the first screen is clear, people keep scrolling.", by: "Design principle · PAID Network Asia" },
   },
   "apollo-x": {
     summary: "A landing page for a launchpad that helps crypto startups reach their community.",
@@ -235,7 +235,7 @@ const studies: Record<string, CaseStudy> = {
     ),
     screens: screens("apollo-x", [
       ["Hero", "A strong first impression."],
-      ["Projects", "Benefits grouped and scannable."],
+      ["Benefits", "Reasons to join, grouped and easy to scan."],
       ["How it works", "The process, step by step."],
     ]),
     quote: { text: "One story, told from launch to landing.", by: "Design principle · Apollo X" },

@@ -981,7 +981,7 @@ export function MoltenInkTemplate({
         </div>
       </header>
 
-      <section ref={reelRef} className="mit-reel" aria-label="Showreel">
+      <section ref={reelRef} className="mit-reel" aria-label="Introduction">
         <div className="mit-reel-pin">
           <div ref={reelCardRef} className="mit-reel-card">
             <img ref={reelImgRef} src={reelImage} alt="" width={2880} height={1620} />

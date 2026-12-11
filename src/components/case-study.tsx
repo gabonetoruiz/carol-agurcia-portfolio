@@ -255,7 +255,7 @@ export function CaseStudyPage({ index }: { index: number }) {
           </ol>
         </section>
 
-        <section className="cs-stats" data-reveal="" aria-label="Research highlights">
+        <section className="cs-stats" data-reveal="" aria-label="Project in numbers">
           {data.stats.map((s) => (
             <p key={s.label}>
               <b>
@@ -320,7 +320,7 @@ export function CaseStudyPage({ index }: { index: number }) {
         </a>
         <p>
           <a href={"mailto:" + carol.email}>{carol.email}</a>
-          <a href="#mit-works">Back to all work</a>
+          <a href="#mit-works">All work</a>
         </p>
         <canvas ref={endInk} className="cs-ink" aria-hidden="true" />
       </footer>

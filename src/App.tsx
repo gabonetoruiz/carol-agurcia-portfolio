@@ -5,8 +5,10 @@ import { Phone3D } from "@/components/phone-3d"
 import { asset, carol, slugOf, works } from "@/content/carol"
 
 /** Hash routes work on GitHub Pages without server rules: "#/work/<slug>". */
+const renamed: Record<string, string> = { nebula: "nevula", "paid-india": "paid-network-asia" }
 const projectIn = (hash: string) => {
-  const slug = /^#\/work\/([^/?]+)/.exec(hash)?.[1]
+  const found = /^#\/work\/([^/?]+)/.exec(hash)?.[1]
+  const slug = found && (renamed[found] ?? found)
   return slug ? works.findIndex((w) => slugOf(w.title) === slug) : -1
 }
 

@@ -24,12 +24,12 @@ const cover = (slug: string) => asset("images/projects/" + slug + "/cover.webp")
 // The title is also painted large on the coloured tile the blob uncovers, so short titles read best.
 const projects: MoltenWork[] = [
   { title: "Artistory", kind: "Mobile App", year: "2025", tile: "#4aa3ff", image: cover("artistory") },
-  { title: "Nebula", kind: "SaaS Dashboard", year: "2025", tile: "#ff6a1a", image: cover("nebula") },
+  { title: "Nevula", kind: "SaaS Dashboard", year: "2025", tile: "#ff6a1a", image: cover("nevula") },
   { title: "Wimbo", kind: "Music Game", year: "2024", tile: "#3fe0c5", image: cover("wimbo") },
   { title: "CHAO", kind: "Mobile App", year: "2024", tile: "#9ff27a", image: cover("chao") },
   { title: "Ignition", kind: "Web App", year: "2023", tile: "#c9a7ff", image: cover("ignition") },
   { title: "PAID Network", kind: "Landing Page", year: "2023", tile: "#8ad1ff", image: cover("paid-network") },
-  { title: "PAID India", kind: "Landing Page", year: "2022", tile: "#ffc2a1", image: cover("paid-india") },
+  { title: "PAID Network Asia", kind: "Landing Page", year: "2022", tile: "#ffc2a1", image: cover("paid-network-asia") },
   { title: "Apollo X", kind: "Landing Page", year: "2022", tile: "#ff4b3a", image: cover("apollo-x") },
   { title: "ELIM5", kind: "E-commerce", year: "2021", tile: "#ff8fd0", image: cover("elim5") },
   { title: "Paybit Club", kind: "Website", year: "2021", tile: "#9ff27a", image: cover("paybit-club") },

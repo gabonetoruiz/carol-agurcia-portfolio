@@ -388,7 +388,7 @@ const CSS =
   ".mit-card img{position:relative;z-index:2;width:62%;height:62%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.8,.2,1)}" +
   ".mit-card:hover img{transform:scale(1.06) rotate(-3deg)}" +
   ".mit-card a{position:absolute;inset:0;z-index:3;border-radius:4px}" +
-  ".mit-card a:focus-visible{outline:2px solid #ff4e9e;outline-offset:-6px}" +
+  ".mit-card a:focus-visible{outline:2px solid #ff4e9e;outline-offset:-6px;box-shadow:inset 0 0 0 8px #0d0d0d}" +
   ".mit-meta{position:absolute;left:8%;right:8%;bottom:7%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.06em}" +
   ".mit-meta span:last-child{opacity:.65}" +
   ".mit-foot{position:relative;background:#0d0d0d;color:#fff;isolation:isolate;overflow:hidden;min-height:clamp(340px,58svh,620px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,3vw,40px) clamp(16px,2.4vw,34px)}" +
@@ -575,7 +575,7 @@ export function MoltenInkTemplate({
         x.fillStyle = (w && w.tile) || TILES[i % TILES.length]
         x.fillRect(r.left - o.left, r.top - o.top, r.width + 1, r.height + 1)
         const tile = (w && w.tile) || TILES[i % TILES.length]
-        const ink = TILES[(i + 4) % TILES.length]
+        const ink = (w && w.ink) || TILES[(i + 4) % TILES.length]
         x.save()
         x.beginPath()
         x.rect(r.left - o.left, r.top - o.top, r.width, r.height)

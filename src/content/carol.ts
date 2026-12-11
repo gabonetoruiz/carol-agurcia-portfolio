@@ -22,19 +22,24 @@ const cover = (slug: string) => asset("images/projects/" + slug + "/cover.webp")
 
 // Projects from Carol's previous site. TODO: the years are filler; confirm them.
 // The title is also painted large on the coloured tile the blob uncovers, so short titles read best.
+// "Atardecer rosa": every tile comes from the brand pink and is light enough for the dark name on it.
+// `ink` is the large lettering painted behind the device.
+const CREAM = "#fff1e0"
+const PINK = "#ff4e9e"
+const PLUM = "#5a1240"
 const projects: MoltenWork[] = [
-  { title: "Artistory", kind: "Mobile App", year: "2025", tile: "#4aa3ff", image: cover("artistory") },
-  { title: "Nevula", kind: "SaaS Dashboard", year: "2025", tile: "#ff6a1a", image: cover("nevula") },
-  { title: "Wimbo", kind: "Music Game", year: "2024", tile: "#3fe0c5", image: cover("wimbo") },
-  { title: "CHAO", kind: "Mobile App", year: "2024", tile: "#9ff27a", image: cover("chao") },
-  { title: "Ignition", kind: "Web App", year: "2023", tile: "#c9a7ff", image: cover("ignition") },
-  { title: "PAID Network", kind: "Landing Page", year: "2023", tile: "#8ad1ff", image: cover("paid-network") },
-  { title: "PAID Network Asia", kind: "Landing Page", year: "2022", tile: "#ffc2a1", image: cover("paid-network-asia") },
-  { title: "Apollo X", kind: "Landing Page", year: "2022", tile: "#ff4b3a", image: cover("apollo-x") },
-  { title: "ELIM5", kind: "E-commerce", year: "2021", tile: "#ff8fd0", image: cover("elim5") },
-  { title: "Paybit Club", kind: "Website", year: "2021", tile: "#9ff27a", image: cover("paybit-club") },
-  { title: "BitGame Pro", kind: "Website", year: "2020", tile: "#c9a7ff", image: cover("bitgame-pro") },
-  { title: "Paybit Rewards", kind: "Web Design", year: "2020", tile: "#8ad1ff", image: cover("paybit-rewards") },
+  { title: "Artistory", kind: "Mobile App", year: "2025", tile: "#ff4e9e", ink: CREAM, image: cover("artistory") },
+  { title: "Nevula", kind: "SaaS Dashboard", year: "2025", tile: "#ffb08a", ink: PLUM, image: cover("nevula") },
+  { title: "Wimbo", kind: "Music Game", year: "2024", tile: "#b9a2ff", ink: CREAM, image: cover("wimbo") },
+  { title: "CHAO", kind: "Mobile App", year: "2024", tile: "#f6e6cf", ink: PINK, image: cover("chao") },
+  { title: "Ignition", kind: "Web App", year: "2023", tile: "#e58be8", ink: CREAM, image: cover("ignition") },
+  { title: "PAID Network", kind: "Landing Page", year: "2023", tile: "#9fb0ff", ink: CREAM, image: cover("paid-network") },
+  { title: "PAID Network Asia", kind: "Landing Page", year: "2022", tile: "#ff8266", ink: CREAM, image: cover("paid-network-asia") },
+  { title: "Apollo X", kind: "Landing Page", year: "2022", tile: "#ffc4dd", ink: PINK, image: cover("apollo-x") },
+  { title: "ELIM5", kind: "E-commerce", year: "2021", tile: "#d7c4f5", ink: PINK, image: cover("elim5") },
+  { title: "Paybit Club", kind: "Website", year: "2021", tile: "#ffcb5c", ink: PINK, image: cover("paybit-club") },
+  { title: "BitGame Pro", kind: "Website", year: "2020", tile: "#ff6b81", ink: CREAM, image: cover("bitgame-pro") },
+  { title: "Paybit Rewards", kind: "Web Design", year: "2020", tile: "#f2a7c3", ink: PLUM, image: cover("paybit-rewards") },
 ]
 
 /** "Health Portal" -> "health-portal": the address of each case study page. */

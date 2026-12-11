@@ -74,7 +74,7 @@ export const carol: MoltenInkTemplateProps = {
 
   email: "hello@carolagurcia.com", // TODO: Carol's real email
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/" }, // TODO: Carol's profile URL
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/carol-agurcia-b503a4126/" },
     { label: "Dribbble", href: "https://dribbble.com/" }, // TODO: or Behance; remove if unused
   ],
   signoff: "Let's talk",
